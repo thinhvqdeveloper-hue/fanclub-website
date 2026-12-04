@@ -133,9 +133,11 @@ button { cursor: pointer; }
 .page.on { display: block; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
-.grid-2 { display: grid; gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.grid-2 > * { min-width: 0; }
 @media (min-width: 900px) { .grid-2 { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; gap: 24px; } .sticky-col { position: sticky; top: calc(var(--header-h) + 24px); } }
-.stack { display: grid; gap: 16px; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.stack > * { min-width: 0; }
 .section-title { font-size: 1.05rem; font-weight: 800; margin: 0 0 12px; color: var(--on-bg); display: flex; align-items: center; gap: 8px; }
 
 /* ------------------------------------------------------------------ thẻ */
@@ -165,6 +167,7 @@ button { cursor: pointer; }
 }
 .hero-row { display: flex; gap: 16px; align-items: center; }
 .hero-avatar {
+  position: relative; overflow: hidden;
   width: 72px; height: 72px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.3rem; letter-spacing: .03em;
   background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), transparent 55%), linear-gradient(135deg, var(--hero-c), var(--hero-b));
   box-shadow: 0 0 0 3px rgba(255,255,255,.22), 0 0 0 7px rgba(255,255,255,.08), 0 0 28px var(--meter-glow);
@@ -174,6 +177,7 @@ button { cursor: pointer; }
 .hero-note { margin: 14px 0 0; display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; color: var(--on-hero); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: var(--r-md); padding: 10px 12px; }
 .hero-note .i { margin-top: 2px; color: var(--star); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+@media (max-width: 520px) { .hero-actions .btn { flex: 1 1 100%; white-space: normal; text-align: center; padding: 8px 16px; } }
 .hero .btn.on-hero { background: #fff; color: var(--hero-a); }
 .hero .btn.on-hero:hover { background: var(--on-hero-2); }
 .hero .btn.on-hero-ghost { background: transparent; color: var(--on-hero); border-color: rgba(255,255,255,.4); }
@@ -181,6 +185,7 @@ button { cursor: pointer; }
 .hero-stats { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: .88rem; color: var(--on-hero-2); }
 .hero-stats b { color: var(--on-hero); font-size: 1rem; }
 .btn .g-logo { width: 20px; height: 20px; }
+.hero-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(2); transform-origin: 50% 74%; }
 @media (min-width: 600px) { .hero { padding: 28px; } .hero-avatar { width: 88px; height: 88px; font-size: 1.5rem; } }
 
 /* ------------------------------------------------------------------ thanh năng lượng (điểm nhấn) */
@@ -297,7 +302,7 @@ button { cursor: pointer; }
 .tile b { display: block; font-size: clamp(1.3rem, 5vw, 1.8rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
 .tile span { font-size: .8rem; color: var(--ink-2); display: flex; align-items: center; gap: 4px; }
 .tile .i { width: 16px; height: 16px; }
-.bars { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; align-items: end; height: 150px; margin-top: 8px; }
+.bars { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: clamp(2px, 1.2vw, 6px); align-items: end; height: 150px; margin-top: 8px; }
 .bar { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
 .bar i { display: block; width: 100%; max-width: 26px; min-height: 3px; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, var(--meter-a), var(--meter-b)); transition: height var(--t-slow) var(--ease); }
 .bar.zero i { background: var(--meter-track); }

@@ -108,7 +108,7 @@ function heroHTML() {
     : `Cùng thắp sáng cho ${esc(a.name)}`;
   return `<div class="hero">
     <div class="hero-row">
-      <div class="hero-avatar" aria-hidden="true">${esc(a.monogram || initials(a.name))}</div>
+      <div class="hero-avatar" aria-hidden="true">${esc(a.monogram || initials(a.name))}<img src="assets/img/artist.webp" alt="" width="1490" height="1500" decoding="async" onerror="this.remove()"></div>
       <div><p class="hero-kicker">${esc(a.fandom || '')}</p><h1>${greet}</h1></div>
     </div>
     ${ann ? `<p class="hero-note">${icon('megaphone')}<span>${esc(ann)}</span></p>` : ''}
