@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04003e">
+<title>Góp Sao Thắp Sáng</title>
+<meta name="description" content="Cùng Fanclub Vương Quốc Thịnh góp sao: ghi lại lượt bình chọn mỗi ngày, theo dõi tiến độ của cả fandom và nhận quà tri ân.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Góp Sao Thắp Sáng">
+<meta property="og:description" content="Cùng Fanclub Vương Quốc Thịnh thắp sáng bầu trời bình chọn.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<script>
+  // Đặt giao diện ngay từ đầu để không bị nháy màu khi tải trang
+  try { var p = localStorage.getItem('gst_theme') || 'auto'; document.documentElement.dataset.theme = p === 'auto' ? (localStorage.getItem('gst_site_theme') || 'default') : p; } catch (e) {}
+  // Phong cách thiết kế (trục thứ 2): ?style=... hoặc lựa chọn đã lưu. Nạp thêm CSS riêng của phong cách đó.
+  (function () {
+    var ok = ['default', 'pro', 'garden', 'taste'], st = 'default';
+    try { var q = new URLSearchParams(location.search).get('style'); st = ok.indexOf(q) >= 0 ? q : (localStorage.getItem('gst_style') || 'default'); } catch (e) {}
+    if (ok.indexOf(st) < 0) st = 'default';
+    document.documentElement.dataset.style = st;
+    if (st !== 'default') document.write('<link rel="stylesheet" href="assets/css/styles/' + st + '.css">');
+  })();
+</script>
+<script src="assets/js/config.js"></script>
+</head>
+<body>
+<div id="app"><p class="boot-msg">Đang tải…</p></div>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

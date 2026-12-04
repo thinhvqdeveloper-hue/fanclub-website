@@ -1,0 +1,115 @@
+/* =========================================================================
+   GIAO DIỆN THEO MÙA: mỗi giao diện chỉ đổi các biến màu (token).
+   Component luôn dùng biến, không bao giờ dùng mã màu trực tiếp.
+   Thêm giao diện mới: thêm một khối [data-theme="..."] ở đây và một dòng vào THEMES trong theme.js.
+   ========================================================================= */
+:root,
+[data-theme="default"] {
+  color-scheme: light;
+  /* nền trang */
+  --bg-a: #e0f8fa; --bg-b: #c2f2f6; --bg-c: #9fe9f4;
+  --on-bg: #04003e; --on-bg-2: #1d3a66;
+  /* bề mặt (thẻ) */
+  --surface: #ffffff; --surface-2: #f1fbfd; --surface-3: #e0f8fa;
+  --border: #cdeef4; --border-2: #9fdbe8;
+  --ink: #04003e; --ink-2: #3a5577; --ink-3: #5f7896;
+  /* màu chính */
+  --primary: #0074b8; --primary-2: #003a8c; --on-primary: #ffffff;
+  --accent: #00b6dc; --accent-soft: #d5f5fa; --on-accent-soft: #00507e;
+  --star: #ffc83d;
+  /* băng rôn đầu trang */
+  --hero-a: #04003e; --hero-b: #0074b8; --hero-c: #00b6dc; --on-hero: #ffffff; --on-hero-2: #c2f2f6;
+  /* thanh năng lượng */
+  --meter-track: #e0f3f7; --meter-a: #00b6dc; --meter-b: #0074b8; --meter-glow: rgba(0, 182, 220, .55);
+  --over-a: #ffb020; --over-b: #ff6a3d;
+  /* trạng thái */
+  --success: #0f7b4f; --success-soft: #dcf5ea; --danger: #c22f3b; --danger-soft: #fde5e7; --warning: #9a5b00; --warning-soft: #fff1d6;
+  /* lớp kính */
+  --header-bg: rgba(255, 255, 255, .78); --header-ink: #04003e; --header-border: rgba(4, 0, 62, .08);
+  --shadow-1: 0 1px 2px rgba(4, 0, 62, .06), 0 2px 8px rgba(4, 0, 62, .06);
+  --shadow-2: 0 12px 32px -14px rgba(4, 0, 62, .35);
+  --ring: 0 0 0 3px rgba(0, 182, 220, .45);
+  --medal-1: #f5b800; --medal-2: #a7b4c2; --medal-3: #cd8b52;
+}
+
+[data-theme="noel"] {
+  color-scheme: light;
+  --bg-a: #0b2a21; --bg-b: #123f31; --bg-c: #0e3328;
+  --on-bg: #f5efe1; --on-bg-2: #cfe3d6;
+  --surface: #fffdf7; --surface-2: #f7f3e8; --surface-3: #efe8d6;
+  --border: #e9dfc6; --border-2: #d8c9a3;
+  --ink: #1d2b24; --ink-2: #4b5d53; --ink-3: #6b7c72;
+  --primary: #b3202a; --primary-2: #8a141c; --on-primary: #ffffff;
+  --accent: #1f6f4a; --accent-soft: #e2f1e8; --on-accent-soft: #14532d;
+  --star: #f5c04a;
+  --hero-a: #3a0a0f; --hero-b: #8a141c; --hero-c: #1f6f4a; --on-hero: #fffaf0; --on-hero-2: #f5dfb0;
+  --meter-track: #f1e9d6; --meter-a: #e04848; --meter-b: #a3151f; --meter-glow: rgba(224, 72, 72, .45);
+  --header-bg: rgba(11, 42, 33, .82); --header-ink: #f5efe1; --header-border: rgba(255, 255, 255, .1);
+  --ring: 0 0 0 3px rgba(245, 192, 74, .6);
+}
+
+[data-theme="tet"] {
+  color-scheme: light;
+  --bg-a: #fff6e6; --bg-b: #ffe7c2; --bg-c: #ffd49a;
+  --on-bg: #4a0a12; --on-bg-2: #7a2a1a;
+  --surface: #fffdf8; --surface-2: #fff6e8; --surface-3: #ffedd2;
+  --border: #f6dcb2; --border-2: #eec27f;
+  --ink: #3a0a10; --ink-2: #6e3a2a; --ink-3: #8a5a45;
+  --primary: #c8102e; --primary-2: #9c0c23; --on-primary: #ffffff;
+  --accent: #e8a317; --accent-soft: #fff0c8; --on-accent-soft: #7a4a00;
+  --star: #ffcf33;
+  --hero-a: #6e0716; --hero-b: #c8102e; --hero-c: #e8a317; --on-hero: #fffaf0; --on-hero-2: #ffe7a8;
+  --meter-track: #fbe7c8; --meter-a: #f5b400; --meter-b: #d4202f; --meter-glow: rgba(245, 180, 0, .55);
+  --header-bg: rgba(255, 250, 240, .82); --header-ink: #4a0a12; --header-border: rgba(74, 10, 18, .1);
+  --ring: 0 0 0 3px rgba(232, 163, 23, .55);
+}
+
+[data-theme="warm"] {
+  color-scheme: light;
+  --bg-a: #fff6ee; --bg-b: #ffe6d3; --bg-c: #ffd0ae;
+  --on-bg: #3d1a0c; --on-bg-2: #7a3a1d;
+  --surface: #fffcf9; --surface-2: #fff4ec; --surface-3: #ffe9da;
+  --border: #f7dcc8; --border-2: #efbf9b;
+  --ink: #33170b; --ink-2: #6b4130; --ink-3: #8a6250;
+  --primary: #b4461b; --primary-2: #8a3212; --on-primary: #ffffff;
+  --accent: #f08a4b; --accent-soft: #ffe6d4; --on-accent-soft: #7a3410;
+  --star: #ffb84d;
+  --hero-a: #5a1f0b; --hero-b: #b4461b; --hero-c: #f0a35e; --on-hero: #fffaf5; --on-hero-2: #ffe0c4;
+  --meter-track: #fbe5d5; --meter-a: #f7a34b; --meter-b: #c4501f; --meter-glow: rgba(247, 163, 75, .5);
+  --header-bg: rgba(255, 250, 245, .82); --header-ink: #3d1a0c; --header-border: rgba(61, 26, 12, .1);
+  --ring: 0 0 0 3px rgba(240, 138, 75, .5);
+}
+
+[data-theme="cold"] {
+  color-scheme: light;
+  --bg-a: #f2f6fc; --bg-b: #e1ebf7; --bg-c: #cbdcf1;
+  --on-bg: #14223f; --on-bg-2: #34507e;
+  --surface: #ffffff; --surface-2: #f4f8fd; --surface-3: #e8f0fa;
+  --border: #dbe6f4; --border-2: #b9cde8;
+  --ink: #14223f; --ink-2: #405677; --ink-3: #62789a;
+  --primary: #33568f; --primary-2: #1f3a6b; --on-primary: #ffffff;
+  --accent: #6f9fd8; --accent-soft: #e3edfa; --on-accent-soft: #24406f;
+  --star: #ffd56b;
+  --hero-a: #111b33; --hero-b: #2c4a80; --hero-c: #7fa7d9; --on-hero: #f5f9ff; --on-hero-2: #cfe0f7;
+  --meter-track: #e4ecf7; --meter-a: #8fb8ea; --meter-b: #33568f; --meter-glow: rgba(111, 159, 216, .5);
+  --header-bg: rgba(255, 255, 255, .8); --header-ink: #14223f; --header-border: rgba(20, 34, 63, .08);
+  --ring: 0 0 0 3px rgba(111, 159, 216, .55);
+}
+
+[data-theme="night"] {
+  color-scheme: dark;
+  --bg-a: #04003e; --bg-b: #050a52; --bg-c: #02005e;
+  --on-bg: #eaf8ff; --on-bg-2: #a9cbe8;
+  --surface: #0b1160; --surface-2: #111a72; --surface-3: #18237f;
+  --border: rgba(160, 220, 255, .16); --border-2: rgba(160, 220, 255, .3);
+  --ink: #eaf8ff; --ink-2: #b4d0ea; --ink-3: #8eadcc;
+  --primary: #00b6dc; --primary-2: #76e0ef; --on-primary: #04003e;
+  --accent: #76e0ef; --accent-soft: rgba(118, 224, 239, .14); --on-accent-soft: #9fe9f4;
+  --star: #ffd55a;
+  --hero-a: #02002a; --hero-b: #02005e; --hero-c: #0074b8; --on-hero: #ffffff; --on-hero-2: #9fe9f4;
+  --meter-track: rgba(255, 255, 255, .1); --meter-a: #76e0ef; --meter-b: #00b6dc; --meter-glow: rgba(118, 224, 239, .6);
+  --success: #4ade80; --success-soft: rgba(74, 222, 128, .14); --danger: #ff7b86; --danger-soft: rgba(255, 123, 134, .14); --warning: #fbbf24; --warning-soft: rgba(251, 191, 36, .14);
+  --header-bg: rgba(4, 0, 62, .78); --header-ink: #eaf8ff; --header-border: rgba(160, 220, 255, .14);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .3); --shadow-2: 0 14px 34px -14px rgba(0, 0, 0, .7);
+  --ring: 0 0 0 3px rgba(118, 224, 239, .55);
+}
