@@ -4,11 +4,6 @@ Website giúp fandom ghi lại số lượt bình chọn mỗi ngày, theo dõi 
 
 **Trạng thái: Phase 1, bản demo MVP** để khách hàng duyệt giao diện. Mọi "backend" chạy trong trình duyệt, chưa có máy chủ.
 
-## Tài liệu
-- [docs/01-phan-tich-nghiep-vu.md](docs/01-phan-tich-nghiep-vu.md): phân tích trang tham khảo, nghiệp vụ, điểm cải tiến
-- [docs/02-cloudflare-free-tier.md](docs/02-cloudflare-free-tier.md): đánh giá free tier của Cloudflare (kết luận: đủ)
-- [docs/03-api-va-phase-2.md](docs/03-api-va-phase-2.md): hợp đồng API, lược đồ database, kế hoạch Phase 2
-
 ## Hai "cờ" giao diện: phong cách × bảng màu
 - **Phong cách thiết kế** (bố cục, kiểu chữ, cách trình bày): `default`, `pro`, `garden`, `taste`. Chọn bằng `?style=<id>` trên đường dẫn, hoặc trong hộp "Giao diện" của trang fan. Bản demo có thêm ô chọn nhanh ở góc dưới bên phải để khách so sánh.
 - **Bảng màu** (6 bảng: Biển sao, Giáng sinh, Tết, Ấm áp, Se lạnh, Đêm sao): ban quản trị đặt mặc định cho cả trang, fan tự đổi được.
