@@ -26,9 +26,11 @@ function demoToken(acc) {
 }
 
 const DEMO_ACCOUNTS = [
-  { name: 'Bạn Fan Mới', email: 'fan.moi@gmail.com', hint: 'Lần đầu vào trang: sẽ được hỏi đặt tên' },
-  { name: 'Sao Băng', email: 'saobang.demo@gmail.com', hint: 'Fan đã góp sao 2 tuần, có lịch sử và chuỗi ngày' },
-  { name: 'Ban Quản Trị', email: 'admin.demo@gmail.com', hint: 'Tài khoản admin, mở được trang quản trị' }
+  { name: 'Bạn Fan Mới', email: 'fan.moi@gmail.com', hint: 'Lần đầu vào: đăng ký tên Zalo, rồi chờ duyệt' },
+  { name: 'Sao Băng', email: 'saobang.demo@gmail.com', hint: 'Fan đã được duyệt, có chuỗi 14 ngày' },
+  { name: 'Hoa Hướng Dương', email: 'cho.duyet@gmail.com', hint: 'Đã đăng ký, đang chờ duyệt' },
+  { name: 'Gió Lạ', email: 'bi.khoa@gmail.com', hint: 'Tài khoản bị khóa' },
+  { name: 'Ban Quản Trị', email: 'admin.demo@gmail.com', hint: 'Admin: duyệt thành viên, cài đặt' }
 ];
 
 export function currentClaims() { const t = getToken(); return t ? decodeJwt(t) : null; }
@@ -40,7 +42,7 @@ export async function signIn(onDone) {
     modal({
       title: 'Đăng nhập',
       className: 'modal-sm',
-      body: `<p class="muted">Đăng nhập bằng tài khoản Google để góp sao. Gmail của bạn không bao giờ hiện công khai.</p><div id="gsiBtn" class="gsi-holder"></div>`,
+      body: `<p class="muted">Đăng nhập bằng tài khoản Google. Gmail của bạn không bao giờ hiện công khai.</p><div id="gsiBtn" class="gsi-holder"></div>`,
       onMount: (m, close) => {
         google.accounts.id.initialize({
           client_id: CFG.GOOGLE_CLIENT_ID, auto_select: true,
@@ -80,6 +82,6 @@ export function demoLoginFromUrl() {
   let as = null; try { as = new URLSearchParams(location.search).get('as'); } catch (e) { return; }
   if (!as) return;
   if (as === 'out') { setToken(null); return; }
-  const acc = DEMO_ACCOUNTS.find(a => a.email === as || a.email.split('@')[0] === as || a.email.split('.')[0] === as);
+  const acc = DEMO_ACCOUNTS.find(a => a.email === as || a.email.split('@')[0] === as || a.email.split(/[.@]/)[0] === as);
   if (acc) setToken(demoToken(acc));
 }

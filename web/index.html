@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#04003e">
 <title>Góp Sao Thắp Sáng</title>
-<meta name="description" content="Cùng Fanclub Vương Quốc Thịnh góp sao: ghi lại lượt bình chọn mỗi ngày, theo dõi tiến độ của cả fandom và nhận quà tri ân.">
+<meta name="description" content="Đội bình chọn của Fanclub Vương Quốc Thịnh: mỗi ngày tự bình chọn bằng tài khoản của bạn, báo cáo kết quả và lên Bảng Vinh Danh.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Góp Sao Thắp Sáng">
 <meta property="og:description" content="Cùng Fanclub Vương Quốc Thịnh thắp sáng bầu trời bình chọn.">
@@ -19,14 +19,6 @@
 <script>
   // Đặt giao diện ngay từ đầu để không bị nháy màu khi tải trang
   try { var p = localStorage.getItem('gst_theme') || 'auto'; document.documentElement.dataset.theme = p === 'auto' ? (localStorage.getItem('gst_site_theme') || 'default') : p; } catch (e) {}
-  // Phong cách thiết kế (trục thứ 2): ?style=... hoặc lựa chọn đã lưu. Nạp thêm CSS riêng của phong cách đó.
-  (function () {
-    var ok = ['default', 'pro', 'garden', 'taste'], st = 'default';
-    try { var q = new URLSearchParams(location.search).get('style'); st = ok.indexOf(q) >= 0 ? q : (localStorage.getItem('gst_style') || 'default'); } catch (e) {}
-    if (ok.indexOf(st) < 0) st = 'default';
-    document.documentElement.dataset.style = st;
-    if (st !== 'default') document.write('<link rel="stylesheet" href="assets/css/styles/' + st + '.css">');
-  })();
 </script>
 <script src="assets/js/config.js"></script>
 </head>
