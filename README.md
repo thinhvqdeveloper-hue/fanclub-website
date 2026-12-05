@@ -62,7 +62,7 @@ Mọi lời gọi là `POST /api` với `{ action, ...payload }` và header `Aut
 | `me` | fan | | trạng thái, hạn mức hôm nay, phiên hôm nay, chuỗi, huy hiệu |
 | `register` | fan | `{ zalo }` | 2–40 ký tự, không trùng |
 | `start` | fan đã duyệt | | mở phiên mới (kiểm tra hạn mức, thời gian nghỉ, phiên đang mở) |
-| `report` | fan | `{ sessionId, items:[{catId, report}] }` | `report`: 0 chưa, 1 thành công, 2 lỗi |
+| `report` | fan | `{ sessionId, items:[{catId, report}] }` | `report`: `none` chưa, `ok` thành công, `err` lỗi |
 | `leaderboard` | fan | | top ngày / tuần / tất cả + hạng của mình |
 | `adminOverview`, `adminUsers`, `adminSetStatus`, `adminRename`, `adminSettings`, `adminSaveSettings`, `adminResetDemo` | admin | | quản trị |
 
